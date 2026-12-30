@@ -1,0 +1,5 @@
+name: atendimento
+version: 1.0.0
+description: "Informa o telefone do lead ao agente e cala o robo quando uma pessoa do escritorio responde."
+provides_hooks:
+  - pre_gateway_dispatch

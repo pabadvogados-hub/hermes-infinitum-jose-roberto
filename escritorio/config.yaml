@@ -1,0 +1,20 @@
+# Perfil interno (so os donos). Use pelo terminal da VPS:  hermes -p escritorio
+model:
+  default: "anthropic/claude-sonnet-5.6"
+  provider: "openrouter"
+  base_url: "https://openrouter.ai/api/v1"
+
+provider_routing:
+  data_collection: "deny"
+
+mcp_servers:
+  infinitum:
+    command: "python3"
+    args: ["{{PASTA}}/infinitum_mcp.py", "--modo", "escritorio", "--env", "{{PASTA}}/infinitum.env"]
+
+approvals:
+  mode: "manual"
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true

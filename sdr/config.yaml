@@ -1,0 +1,56 @@
+# Perfil SDR: fala com o publico. So tem as duas ferramentas do Infinitum.
+model:
+  default: "anthropic/claude-sonnet-5.6"
+  provider: "openrouter"
+  base_url: "https://openrouter.ai/api/v1"
+
+provider_routing:
+  data_collection: "deny"       # nao usar provedor que guarda ou treina com os dados
+
+mcp_servers:
+  infinitum:
+    command: "python3"
+    args: ["{{PASTA}}/infinitum_mcp.py", "--modo", "sdr", "--env", "{{PASTA}}/infinitum.env"]
+
+# Quem escreve no WhatsApp so alcanca o Infinitum. Nada de terminal, arquivos, internet ou memoria.
+platform_toolsets:
+  whatsapp: [infinitum]
+  cli: [infinitum]
+
+agent:
+  max_turns: 12
+  disabled_toolsets: [terminal, file, web, search, browser, code_execution, memory, session_search, skills,
+                      delegation, cronjob, messaging, todo, clarify, vision, image_gen, video_gen, tts,
+                      computer_use, kanban]
+
+# um lead nunca pode "lembrar" a conversa de outro
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+
+skills:
+  creation_nudge_interval: 0
+
+plugins:
+  enabled: [atendimento]
+
+# o lead so ve a resposta, sem aviso tecnico
+display:
+  busy_input_mode: queue
+  busy_ack_enabled: false
+  platforms:
+    whatsapp:
+      tool_progress: "off"
+      show_reasoning: false
+      interim_assistant_messages: false
+      long_running_notifications: false
+      busy_ack_detail: false
+      suppress_warning_notifications: true
+
+# comandos com "/" so para o numero do responsavel
+platforms:
+  whatsapp:
+    extra:
+      dm_policy: "open"
+      group_policy: "disabled"
+      allow_admin_from: ["{{DONO}}"]
