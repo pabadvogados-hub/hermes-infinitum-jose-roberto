@@ -20,11 +20,12 @@
 
 ## Instalar
 
-Envie o zip para a VPS e, no terminal dela:
+No terminal da VPS:
 
 ```bash
-apt update && apt install -y unzip curl python3
-unzip hermes-infinitum.zip && cd hermes-infinitum
+apt update && apt install -y git curl python3
+git clone https://github.com/pabadvogados-hub/hermes-infinitum-jose-roberto.git hermes-infinitum
+cd hermes-infinitum
 bash instalar.sh
 ```
 
